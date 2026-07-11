@@ -13,7 +13,7 @@ function Student()
     },[])
 
     function getStudents(){
-        axios.get("http://localhost:3000/students")
+        axios.get("http://localhost:8080/students")
         .then((response)=>{
             setStudent(response.data);
         }).catch((error)=>{
@@ -30,7 +30,7 @@ function Student()
 
     function addStudent()
     {
-        axios.post("http://localhost:3000/students",{
+        axios.post("http://localhost:8080/students",{
             name:name,
             course:course
         })
@@ -39,10 +39,11 @@ function Student()
 
     function updateStudent()
     {
-        axios.put(`http://localhost:3000/students/${id}`,{
+        axios
+        .put(`http://localhost:8080/students/${id}` ,{
                id:id,
                name:name,
-               course:course 
+               course:course ,
             }).then(()=>{
                 getStudents("");
                 setId("");
@@ -56,7 +57,7 @@ function Student()
 
     function deleteStudent(id)
     {
-        axios.delete(`http://localhost:3000/students/${id}`)
+        axios.delete(`http://localhost:8080/students/${id}`)
         .then(()=>{
             getStudents();
         })
